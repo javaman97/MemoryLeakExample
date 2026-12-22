@@ -37,6 +37,11 @@ private lateinit var button: Button
     override fun onDestroy() {
         super.onDestroy()
         Log.d("MemoryLeak", "Destroyed: $this")
+        // Dispose the weak reference to avoid the memory leak
+        if(ProductManager.activity == this){
+            ProductManager.activity = null
+        }
+
     }
 
 }
